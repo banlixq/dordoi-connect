@@ -1,0 +1,10 @@
+{
+  "contacts": [
+    { "label": "Телефон", "value": "+996 555 000 000" },
+    { "label": "WhatsApp", "value": "+996 555 000 000" },
+    { "label": "Telegram", "value": "@dordoimap_help" },
+    { "label": "Почта", "value": "help@dordoimap.kg" }
+  ],
+  "hours": "каждый день, 07:00–18:00 (кроме понедельника)",
+  "demo": true
+}
