@@ -1,0 +1,295 @@
+[
+  {
+    "id": 1,
+    "shop_name": "Нур пальто",
+    "specialization": "Верхняя одежда (пальто)",
+    "full_location": "Китай, 0-й ряд, конт. 52а",
+    "working_hours": "09:00–16:00",
+    "phone": "+996507211777",
+    "avg_price_kgs": 3200,
+    "price_range_kgs": "2200–4500",
+    "is_estimated_price": true,
+    "image_url": "https://i0.photo.2gis.com/photo-gallery/a534369a-660c-4320-9558-a3ee89685918_656x340.jpg",
+    "images": [
+      "https://i0.photo.2gis.com/photo-gallery/a534369a-660c-4320-9558-a3ee89685918_656x340.jpg",
+      "https://i3.photo.2gis.com/photo-gallery/00034237-1b5e-4b24-9f16-0f9957be119f_656x340.jpg",
+      "https://i3.photo.2gis.com/photo-gallery/bb6d3bd9-13f1-4b59-a3cd-13c8773883cb_656x340.jpg"
+    ]
+  },
+  {
+    "id": 2,
+    "shop_name": "Venetti",
+    "specialization": "Верхняя одежда",
+    "full_location": "Европа, -1-й проход, конт. 28д",
+    "working_hours": "09:00–16:00",
+    "phone": "+996507211777",
+    "avg_price_kgs": 2800,
+    "price_range_kgs": "1900–4000",
+    "is_estimated_price": true,
+    "image_url": "https://i6.photo.2gis.com/photo-gallery/ef28dc67-8eca-44f8-910f-6d67d1f2ec1b_656x340.jpg",
+    "images": [
+      "https://i6.photo.2gis.com/photo-gallery/ef28dc67-8eca-44f8-910f-6d67d1f2ec1b_656x340.jpg",
+      "https://i3.photo.2gis.com/photo-gallery/bbca9a2a-103b-4624-898c-d2bf5cd1551e_656x340.jpg",
+      "https://i4.photo.2gis.com/photo-gallery/ada63265-d73a-4c34-8061-94f0f2cd7060_656x340.jpg"
+    ]
+  },
+  {
+    "id": 3,
+    "shop_name": "Евро Мир",
+    "specialization": "Магазин женской одежды",
+    "full_location": "Европа, -1-й проход, 1, конт. 123, 124",
+    "working_hours": "09:00–16:30",
+    "phone": "+996888888834",
+    "avg_price_kgs": 1700,
+    "price_range_kgs": "1200–2400",
+    "is_estimated_price": true,
+    "image_url": "placeholder_women.jpg",
+    "images": []
+  },
+  {
+    "id": 4,
+    "shop_name": "Perimoda",
+    "specialization": "Верхняя одежда",
+    "full_location": "Европа, -1-й проход, 106, конт. 99",
+    "working_hours": "10:00–16:00",
+    "phone": "+996706001663",
+    "avg_price_kgs": 2700,
+    "price_range_kgs": "1800–3800",
+    "is_estimated_price": true,
+    "image_url": "https://i7.photo.2gis.com/photo-gallery/6480055f-b497-4709-8f17-554c9cf350d3_656x340.jpg",
+    "images": [
+      "https://i7.photo.2gis.com/photo-gallery/6480055f-b497-4709-8f17-554c9cf350d3_656x340.jpg",
+      "https://i3.photo.2gis.com/photo-gallery/00722632-780f-4dd9-823a-d1f86680890b_656x340.jpg",
+      "https://i5.photo.2gis.com/photo-gallery/1d033de1-e660-4336-ac6d-e005cd45fbc1_656x340.jpg"
+    ]
+  },
+  {
+    "id": 5,
+    "shop_name": "Muratti",
+    "specialization": "Магазин мужской одежды",
+    "full_location": "Европа, 0-й ряд, 41, конт. 33-34",
+    "working_hours": "09:00–17:00",
+    "phone": "+996702880788",
+    "avg_price_kgs": 2400,
+    "price_range_kgs": "1500–3500",
+    "is_estimated_price": true,
+    "image_url": "https://i4.photo.2gis.com/photo-gallery/3510dd55-e93d-4fd8-8dd2-d34c3e078f0b_656x340.jpg",
+    "images": [
+      "https://i4.photo.2gis.com/photo-gallery/3510dd55-e93d-4fd8-8dd2-d34c3e078f0b_656x340.jpg",
+      "https://i3.photo.2gis.com/photo-gallery/5b99c687-2ccf-4905-8aa5-12bfbb026b54_656x340.jpg",
+      "https://i7.photo.2gis.com/photo-gallery/cf705f5d-167b-44df-8286-15f1e29d832f_656x340.jpg",
+      "https://i1.photo.2gis.com/photo-gallery/67097952-4cc2-47a3-969a-cbaecef19c2c_656x340.jpg"
+    ]
+  },
+  {
+    "id": 6,
+    "shop_name": "Alpman",
+    "specialization": "Мужская одежда",
+    "full_location": "Европа, 0-й ряд, 66, конт. 63",
+    "working_hours": "09:00–16:30",
+    "phone": "+996504444125",
+    "avg_price_kgs": 2200,
+    "price_range_kgs": "1400–3200",
+    "is_estimated_price": true,
+    "image_url": "placeholder_men.jpg",
+    "images": []
+  },
+  {
+    "id": 7,
+    "shop_name": "Monte Vera",
+    "specialization": "Магазин мужской одежды",
+    "full_location": "Европа, 0-й ряд, 41, конт. 53-54",
+    "working_hours": "09:00–17:00",
+    "phone": "+996700828194, +996702880788",
+    "avg_price_kgs": 2500,
+    "price_range_kgs": "1600–3600",
+    "is_estimated_price": true,
+    "image_url": "placeholder_men.jpg",
+    "images": []
+  },
+  {
+    "id": 8,
+    "shop_name": "Elegant 553",
+    "specialization": "Магазин мужской одежды",
+    "full_location": "Европа, 0-й ряд, 41, конт. 55",
+    "working_hours": "08:00–18:00",
+    "phone": "+996707810808",
+    "avg_price_kgs": 2600,
+    "price_range_kgs": "1700–3800",
+    "is_estimated_price": true,
+    "image_url": "https://i6.photo.2gis.com/photo-gallery/4061ba15-76a7-4702-a9bb-e92db49c9a4e_656x340.jpg",
+    "images": [
+      "https://i6.photo.2gis.com/photo-gallery/4061ba15-76a7-4702-a9bb-e92db49c9a4e_656x340.jpg",
+      "https://i7.photo.2gis.com/photo-gallery/d3b31076-1a47-4119-9954-1118c44ecd6e_656x340.jpg",
+      "https://i7.photo.2gis.com/photo-gallery/0beaf011-ad5f-412d-920a-66cbdebb6038_656x340.jpg"
+    ]
+  },
+  {
+    "id": 9,
+    "shop_name": "Big Europa",
+    "specialization": "Магазин женской одежды",
+    "full_location": "Европа, 0-й ряд, 41, конт. 31",
+    "working_hours": "08:00–16:00",
+    "phone": "+996555960502",
+    "avg_price_kgs": 1800,
+    "price_range_kgs": "1200–2500",
+    "is_estimated_price": true,
+    "image_url": "https://i0.photo.2gis.com/photo-gallery/bb07c37b-a553-4629-a315-ca288965aab2_656x340.jpg",
+    "images": [
+      "https://i0.photo.2gis.com/photo-gallery/bb07c37b-a553-4629-a315-ca288965aab2_656x340.jpg",
+      "https://i4.photo.2gis.com/photo-gallery/59e38c0f-943e-4034-a1e6-78e832c86b41_656x340.jpg",
+      "https://i4.photo.2gis.com/photo-gallery/74719719-e0c4-48cc-bf0d-1b04722b0fb4_656x340.jpg"
+    ]
+  },
+  {
+    "id": 10,
+    "shop_name": "Anya dress kg",
+    "specialization": "Магазин женской одежды",
+    "full_location": "Европа, 1-й проход, 113, конт. 97-98",
+    "working_hours": "09:30–16:30",
+    "phone": "+996556806868",
+    "avg_price_kgs": 1650,
+    "price_range_kgs": "1200–2300",
+    "is_estimated_price": true,
+    "image_url": "placeholder_women.jpg",
+    "images": []
+  },
+  {
+    "id": 11,
+    "shop_name": "Imperiakurtok",
+    "specialization": "Магазин женской верхней одежды",
+    "full_location": "Европа, 0-й ряд, 66, конт. 100",
+    "working_hours": "09:00–17:00",
+    "phone": "+996709007511",
+    "avg_price_kgs": 2600,
+    "price_range_kgs": "1800–3600",
+    "is_estimated_price": true,
+    "image_url": "placeholder_outerwear.jpg",
+    "images": []
+  },
+  {
+    "id": 12,
+    "shop_name": "Gtrend",
+    "specialization": "Магазин женской одежды",
+    "full_location": "Европа, 1-й проход, 155-156, конт. 80-81",
+    "working_hours": "06:00–16:00",
+    "phone": "+996550711881",
+    "avg_price_kgs": 1600,
+    "price_range_kgs": "1100–2200",
+    "is_estimated_price": true,
+    "image_url": "placeholder_women.jpg",
+    "images": []
+  },
+  {
+    "id": 13,
+    "shop_name": "Магазин мужских костюмов",
+    "specialization": "Мужская одежда",
+    "full_location": "Брючный проход, 70, конт. 53, 54",
+    "working_hours": "09:00–17:00",
+    "phone": "+996500318101",
+    "avg_price_kgs": 10500,
+    "price_range_kgs": "8000–14000",
+    "is_estimated_price": true,
+    "image_url": "https://i3.photo.2gis.com/photo-gallery/4808d38e-b5a0-4d53-8739-49795ceae0e6_656x340.jpg",
+    "images": [
+      "https://i3.photo.2gis.com/photo-gallery/4808d38e-b5a0-4d53-8739-49795ceae0e6_656x340.jpg"
+    ]
+  },
+  {
+    "id": 14,
+    "shop_name": "Магазин пижам и халатов",
+    "specialization": "Пижамы и халаты",
+    "full_location": "Кербен, 2-й ряд, 46Б, конт. 46-47",
+    "working_hours": "08:00–17:00",
+    "phone": null,
+    "avg_price_kgs": 950,
+    "price_range_kgs": "700–1400",
+    "is_estimated_price": true,
+    "image_url": "placeholder_sleepwear.jpg",
+    "images": []
+  },
+  {
+    "id": 15,
+    "shop_name": "AiHan Fashion",
+    "specialization": "Магазин женской одежды",
+    "full_location": "Брючный проход, 108",
+    "working_hours": "09:00–14:00",
+    "phone": "+996509368080",
+    "avg_price_kgs": 1600,
+    "price_range_kgs": "1100–2200",
+    "is_estimated_price": true,
+    "image_url": "placeholder_women.jpg",
+    "images": []
+  },
+  {
+    "id": 16,
+    "shop_name": "Магазин пиджаков",
+    "specialization": "Женская одежда",
+    "full_location": "Проход Старый север, 7, конт. 43",
+    "working_hours": "09:00–17:00",
+    "phone": "+996777859535",
+    "avg_price_kgs": 1850,
+    "price_range_kgs": "1300–2600",
+    "is_estimated_price": true,
+    "image_url": "placeholder_women.jpg",
+    "images": []
+  },
+  {
+    "id": 17,
+    "shop_name": "Linda",
+    "specialization": "Магазин женских брюк",
+    "full_location": "2-й Брючный ряд, 75",
+    "working_hours": "08:00–15:00",
+    "phone": "+996880442414",
+    "avg_price_kgs": 1250,
+    "price_range_kgs": "900–1700",
+    "is_estimated_price": true,
+    "image_url": "placeholder_women.jpg",
+    "images": []
+  },
+  {
+    "id": 18,
+    "shop_name": "LuxOff",
+    "specialization": "Магазин женской одежды",
+    "full_location": "Арктика, 2-й проход, 54",
+    "working_hours": "09:00–16:00",
+    "phone": "+996556563359",
+    "avg_price_kgs": 1750,
+    "price_range_kgs": "1200–2400",
+    "is_estimated_price": true,
+    "image_url": "https://i5.photo.2gis.com/photo-gallery/c6c94d1e-0042-4f5a-be87-bc14e6b107d6_656x340.jpg",
+    "images": [
+      "https://i5.photo.2gis.com/photo-gallery/c6c94d1e-0042-4f5a-be87-bc14e6b107d6_656x340.jpg",
+      "https://i3.photo.2gis.com/photo-gallery/ffba1c34-d92f-4257-b545-a0a11607bbd6_656x340.jpg",
+      "https://i0.photo.2gis.com/photo-gallery/c434c1af-3d6e-42d5-a649-bc45f4049ec6_656x340.jpg"
+    ]
+  },
+  {
+    "id": 19,
+    "shop_name": "Ayka exclusive",
+    "specialization": "Магазин женской одежды",
+    "full_location": "Арктика, 1-й проход, 53, конт. 23, 25",
+    "working_hours": "08:00–16:00",
+    "phone": "+996705222057",
+    "avg_price_kgs": 1800,
+    "price_range_kgs": "1300–2500",
+    "is_estimated_price": true,
+    "image_url": "placeholder_women.jpg",
+    "images": []
+  },
+  {
+    "id": 20,
+    "shop_name": "Giza",
+    "specialization": "Магазин женской одежды",
+    "full_location": "Центральный проход, 2016, конт. 2016",
+    "working_hours": "09:00–15:30",
+    "phone": "+996702529845",
+    "avg_price_kgs": 1600,
+    "price_range_kgs": "1100–2200",
+    "is_estimated_price": true,
+    "image_url": "https://i7.photo.2gis.com/photo-gallery/44c8dd4c-fde1-453d-b5f7-08ec9a724c2d_656x340.jpg",
+    "images": [
+      "https://i7.photo.2gis.com/photo-gallery/44c8dd4c-fde1-453d-b5f7-08ec9a724c2d_656x340.jpg"
+    ]
+  }
+]
