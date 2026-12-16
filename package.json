@@ -1,0 +1,19 @@
+{
+  "name": "dordoimap",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "build": "npm --prefix frontend ci --include=dev && npm --prefix frontend run build",
+    "start": "node --env-file-if-exists=.env backend/server.mjs",
+    "dev": "npm --prefix frontend run dev",
+    "postinstall": "npm run build"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "zod": "^4.6.7"
+  }
+}

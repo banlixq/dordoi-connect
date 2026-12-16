@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: dordoi-connect
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
