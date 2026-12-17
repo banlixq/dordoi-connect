@@ -1,49 +1,87 @@
 # DordoiMap
 
-Карта рынка Дордой: поиск магазинов, схема рынка, маршрут, страницы магазинов, кабинет продавца, поддержка и AI-ассистент.
-Сайт: https://dordoi-connect.onrender.com
+**DordoiMap** is a digital map of Dordoi Market that helps users find shops, explore the market layout, plan routes, view shop pages, and communicate with sellers. The platform also includes a seller dashboard, customer support, and an AI assistant.
 
-## Структура проекта
+**Website:** https://dordoi-connect.onrender.com
 
+## Project Structure
+
+```text
+frontend/   Website: React + Vite (pages, map, RU/EN/KG translations)
+backend/    Server: Node.js without frameworks (API + website hosting)
+database/  Data: shops, market zones, and support contacts
+design/    Design: Figma links and screen images
 ```
-frontend/   сайт: React + Vite (страницы, карта, переводы RU/EN/KG)
-backend/    сервер: Node.js, без фреймворков (API + раздача сайта)
-database/   данные: магазины, части рынка, контакты поддержки
-design/     дизайн: ссылки на Figma и картинки экранов
-```
 
-| Часть | Где | Что делает |
+## Main Components
+
+| Component | Location | Description |
 |---|---|---|
-| Фронтенд | `frontend/src/pages/` | Страницы: главная, карта, маршрут, каталог, магазин, кабинет продавца |
-| | `frontend/src/components/MarketMap.jsx` | Карта: OpenStreetMap + Leaflet, поверх — наша схема рядов и контейнеров |
-| | `frontend/src/map/` | Схема рынка, поиск маршрута по проходам, геолокация «Где я?» |
-| | `frontend/src/i18n.jsx` | Переводы на английский и кыргызский |
-| Бэкенд | `backend/server.mjs` | API, поиск, AI-ассистент, загрузка фото, кабинет продавца |
-| База | `database/shops.json` | 20 магазинов, собраны командой из 2ГИС |
-| | `database/zones.json` | Части рынка и их место на схеме |
-| | `database/support.json` | Контакты поддержки |
-| | `database/added-shops.json`, `database/uploads/` | Магазины и фото из кабинета продавца (создаются сами) |
+| Frontend | `frontend/src/pages/` | Website pages: Home, Map, Route, Catalog, Shop, and Seller Dashboard |
+| Frontend | `frontend/src/components/MarketMap.jsx` | Map based on OpenStreetMap and Leaflet, with a custom layout of market rows and containers |
+| Frontend | `frontend/src/map/` | Market layout, route search through passages, and user geolocation ("Where am I?") |
+| Frontend | `frontend/src/i18n.jsx` | English and Kyrgyz translations |
+| Backend | `backend/server.mjs` | API, search, AI assistant, photo uploads, and seller dashboard functionality |
+| Database | `database/shops.json` | 20 shops collected by the team using 2GIS |
+| Database | `database/zones.json` | Market zones and their locations on the map |
+| Database | `database/support.json` | Customer support contacts |
+| Database | `database/added-shops.json`, `database/uploads/` | Shops and photos submitted through the seller dashboard (created automatically) |
 
-## API
+## API Endpoints
 
-| Запрос | Ответ |
+| Request | Description |
 |---|---|
-| `GET /api/bootstrap` | зоны, категории, магазины и контакты поддержки одним ответом |
-| `GET /api/shops`, `GET /api/shops/:id` | магазины |
-| `GET /api/search?q=пальто до 4000&gender=female&zone=evropa` | поиск |
-| `GET /api/zones`, `GET /api/categories`, `GET /api/support` | справочники |
-| `POST /api/assistant` `{lang, messages:[{role,content}]}` | ответ ассистента и `shopIds` |
-| `POST /api/shops`, `POST /api/shops/:id/products` | кабинет продавца |
-| `POST /api/upload` `{data: "data:image/jpeg;base64,…"}` | загрузка фото товара, ответ `{url}` |
-| `GET /api/health` | проверка, что сервер жив |
+| `GET /api/bootstrap` | Returns zones, categories, shops, and support contacts in a single response |
+| `GET /api/shops`, `GET /api/shops/:id` | Retrieves shop information |
+| `GET /api/search?q=coat%20under%204000&gender=female&zone=evropa` | Searches for shops and products using filters |
+| `GET /api/zones`, `GET /api/categories`, `GET /api/support` | Retrieves reference data |
+| `POST /api/assistant` `{lang, messages:[{role,content}]}` | Returns an AI assistant response and related `shopIds` |
+| `POST /api/shops`, `POST /api/shops/:id/products` | Handles seller dashboard operations |
+| `POST /api/upload` `{data: "data:image/jpeg;base64,…"}` | Uploads a product photo and returns `{url}` |
+| `GET /api/health` | Checks whether the server is running |
 
-AI-ассистент отвечает через Claude, если на сервере задан `ANTHROPIC_API_KEY`. Без ключа он отвечает обычным поиском по базе.
+## AI Assistant
 
-## Запуск
+The AI assistant uses **Claude** when the `ANTHROPIC_API_KEY` environment variable is configured on the server.
+
+If the API key is not configured, the assistant uses a basic search function based on the existing database.
+
+## How to Run the Project
+
+Install dependencies and build the frontend:
 
 ```bash
-npm install   # ставит пакеты и сразу собирает фронтенд
-npm start     # http://localhost:4173
+npm install
 ```
 
-Для работы над фронтендом: `npm start` в одном окне и `npm run dev` в другом (http://localhost:5173, запросы `/api` уходят на бэкенд).
+Start the application:
+
+```bash
+npm start
+```
+
+The website will be available at:
+
+http://localhost:4173
+
+### Frontend Development Mode
+
+To work on the frontend during development, run the following commands in two separate terminal windows:
+
+**Terminal 1 — Backend and application:**
+
+```bash
+npm start
+```
+
+**Terminal 2 — Frontend development server:**
+
+```bash
+npm run dev
+```
+
+The frontend development server will be available at:
+
+http://localhost:5173
+
+API requests to `/api` are automatically forwarded to the backend.
