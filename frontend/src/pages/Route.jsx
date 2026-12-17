@@ -103,6 +103,7 @@ export default function RoutePage() {
             </div>
           </>
         )}
+        <a className="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">{t('Карта')}: © OpenStreetMap</a>
       </aside>
     </div>
   );

@@ -22,7 +22,8 @@ export default function MapPage() {
 
   // выбрали контейнер на карте — показываем его карточку и в списке
   useEffect(() => {
-    if (selectedId) document.getElementById(`shop-${selectedId}`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    // на телефоне список идёт под картой — не уводим страницу от карты
+    if (selectedId && window.innerWidth > 900) document.getElementById(`shop-${selectedId}`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [selectedId]);
 
   const results = useMemo(
@@ -103,6 +104,7 @@ export default function MapPage() {
             </div>
           ))}
         </div>
+        <a className="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">{t('Карта')}: © OpenStreetMap</a>
       </aside>
     </div>
   );

@@ -259,3 +259,13 @@ select.chip--lang { appearance: auto; cursor: pointer; background: #fff; border:
 .pin-card .muted { font-size: 13px; margin-bottom: 4px; }
 .leaflet-popup-content-wrapper { border-radius: 14px; box-shadow: 0 8px 24px rgba(27,36,32,.18); }
 .leaflet-popup-content { margin: 14px; }
+.map-credit { display: block; margin-top: 10px; font-size: 11px; color: var(--muted, #6b746f); text-decoration: none; }
+/* Телефон: карта сверху, под ней обычный список — листается вся страница, без узкого окошка */
+@media (max-width: 900px) {
+  .map-page { height: auto; }
+  .map-page .market-map { position: relative; inset: auto; height: 58vh; height: 58svh; }
+  .map-panel, .map-page aside.map-panel:has(.route-step) { position: relative; top: auto; left: auto; right: auto; bottom: auto; width: auto; max-height: none; overflow: visible; margin-top: -16px; border-radius: 18px 18px 0 0; box-shadow: 0 -6px 20px rgba(27,36,32,.10); }
+  .map-panel__list { overflow: visible; flex: none; }
+  .map-note { top: 64px; }
+  .main--map ~ .assistant-fab { top: auto; left: auto; bottom: 16px; right: 16px; }
+}

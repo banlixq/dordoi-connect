@@ -37,7 +37,7 @@ export default function MarketMap({
   useEffect(() => {
     const m = L.map(box.current, {
       zoomControl: false,
-      attributionControl: true,
+      attributionControl: false, // подпись OpenStreetMap стоит в панели, а не поверх карты
       dragging: interactive,
       scrollWheelZoom: interactive,
       doubleClickZoom: interactive,
@@ -51,7 +51,7 @@ export default function MarketMap({
     // на полной карте слева (на телефоне снизу) лежит панель — оставляем под неё место
     const wide = window.innerWidth > 900;
     m.fitBounds(DORDOI_BOUNDS, interactive
-      ? (wide ? { paddingTopLeft: [430, 20], paddingBottomRight: [20, 20] } : { paddingTopLeft: [10, 10], paddingBottomRight: [10, window.innerHeight * 0.45] })
+      ? (wide ? { paddingTopLeft: [430, 20], paddingBottomRight: [20, 20] } : { padding: [10, 10] })
       : { padding: [10, 10] });
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 20,
@@ -182,7 +182,7 @@ export default function MarketMap({
       const wide = window.innerWidth > 900;
       map.current.fitBounds(L.latLngBounds(pts), wide
         ? { paddingTopLeft: [460, 60], paddingBottomRight: [60, 60], maxZoom: 19 }
-        : { paddingTopLeft: [30, 30], paddingBottomRight: [30, window.innerHeight * 0.5], maxZoom: 19 });
+        : { paddingTopLeft: [30, 30], paddingBottomRight: [30, 30], maxZoom: 19 });
     } else if (start) {
       g.addLayer(L.circleMarker(toLatLng(start), { radius: 8, color: INK, weight: 4, fillColor: '#fff', fillOpacity: 1 }));
     }
@@ -203,7 +203,7 @@ export default function MarketMap({
       if (!route) {
         // на рынке — приближаем к точке; далеко — показываем и вас, и рынок
         const far = !L.latLngBounds(DORDOI_BOUNDS).pad(0.3).contains(user);
-        if (far) map.current.flyToBounds(L.latLngBounds([user, ...DORDOI_BOUNDS]), { padding: [60, 60], paddingTopLeft: window.innerWidth > 900 ? [460, 60] : [40, 40], paddingBottomRight: window.innerWidth > 900 ? [60, 60] : [40, window.innerHeight * 0.5], duration: 0.8 });
+        if (far) map.current.flyToBounds(L.latLngBounds([user, ...DORDOI_BOUNDS]), { padding: [60, 60], paddingTopLeft: window.innerWidth > 900 ? [460, 60] : [40, 40], paddingBottomRight: window.innerWidth > 900 ? [60, 60] : [40, 40], duration: 0.8 });
         else map.current.flyTo(user, 18, { duration: 0.6 });
       }
     }
