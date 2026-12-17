@@ -152,13 +152,16 @@ function search({ q = '', gender = '', zone = '', maxPrice = '' } = {}) {
 }
 
 // ---------- ИИ-ассистент ----------
-// Если на сервере задан ANTHROPIC_API_KEY, отвечает Claude. Без ключа — обычный поиск по базе.
+// Кто отвечает: если задан GEMINI_API_KEY — Gemini (бесплатный тариф Google AI Studio),
+// иначе если задан ANTHROPIC_API_KEY — Claude, иначе обычный поиск по базе.
 const Answer = z.object({
   reply: z.string().describe('1–2 short sentences in the language of the user'),
   shop_ids: z.array(z.number()).describe('Matching shop ids from the list, best first, at most 8. Empty if nothing fits.'),
 })
 const client = (() => { try { return process.env.ANTHROPIC_API_KEY ? new Anthropic({ maxRetries: 1, timeout: 25_000 }) : null } catch { return null } })()
-let aiOff = !client
+const GEMINI_KEY = process.env.GEMINI_API_KEY?.trim()
+const GEMINI_MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-flash-lite-latest'
+let aiOff = !GEMINI_KEY && !client
 
 function systemPrompt() {
   const lines = shops.map(s => [s.id, s.name, s.description, s.products[0]?.category, `${s.priceRange || s.products[0]?.price} сом`, `${s.row}, конт. ${s.container}`, s.hours].join(' | '))
@@ -187,6 +190,38 @@ async function askClaude(history) {
   return { reply: res.parsed_output.reply, shopIds: [...new Set(res.parsed_output.shop_ids)].filter(id => known.has(id)).slice(0, 8) }
 }
 
+// Gemini через обычный HTTP-запрос: ответ строго в JSON по схеме { reply, shop_ids }
+async function askGemini(history) {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-goog-api-key': GEMINI_KEY },
+    signal: AbortSignal.timeout(25_000),
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: systemPrompt() }] },
+      contents: history.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
+      generationConfig: {
+        responseMimeType: 'application/json',
+        responseSchema: {
+          type: 'OBJECT',
+          properties: { reply: { type: 'STRING' }, shop_ids: { type: 'ARRAY', items: { type: 'INTEGER' } } },
+          required: ['reply', 'shop_ids'],
+        },
+      },
+    }),
+  })
+  if (r.status === 400 || r.status === 401 || r.status === 403) {
+    aiOff = true
+    console.warn('Gemini выключен: ключ или модель не подошли', r.status, (await r.text()).slice(0, 200))
+    return null
+  }
+  if (!r.ok) { console.warn('Gemini: ошибка', r.status); return null }
+  const text = (await r.json()).candidates?.[0]?.content?.parts?.map(p => p.text ?? '').join('')
+  const out = Answer.safeParse(JSON.parse(text || 'null'))
+  if (!out.success) return null
+  const known = new Set(shops.map(s => s.id))
+  return { reply: out.data.reply, shopIds: [...new Set(out.data.shop_ids)].filter(id => known.has(id)).slice(0, 8) }
+}
+
 const hitsByIp = new Map()
 function limited(ip) {
   const now = Date.now(), list = (hitsByIp.get(ip) ?? []).filter(t => now - t < 60_000)
@@ -209,7 +244,7 @@ async function assistant(body, ip) {
   if (history.at(-1)?.role !== 'user') throw new Bad(400, 'Пустой запрос')
   if (!aiOff && !limited(ip)) {
     try {
-      const a = await askClaude(history)
+      const a = GEMINI_KEY ? await askGemini(history) : await askClaude(history)
       if (a) return { mode: 'ai', ...a }
     } catch (e) {
       if (e instanceof Anthropic.AuthenticationError) { aiOff = true; console.warn('ИИ выключен: ключ не подошёл (401).') }

@@ -17,10 +17,10 @@ export default function SupportModal({ onClose, onAskAi }) {
           {t('Не нашли товар, контейнер указан неверно или не получается добавить магазин? Напишите или позвоните нам.')}
         </p>
         <div className="contacts">
-          {support.contacts.map((c) => (
-            <div className="contact" key={c.label}>
-              <div className="muted">{c.label}</div>
-              <b>{c.value}</b>
+          {support.contacts.map((c, i) => (
+            <div className="contact" key={i}>
+              <div className="muted">{t(c.label)}</div>
+              <b><a href={linkOf(c)} target="_blank" rel="noreferrer">{c.value}</a></b>
             </div>
           ))}
         </div>
@@ -33,4 +33,13 @@ export default function SupportModal({ onClose, onAskAi }) {
       </div>
     </div>
   );
+}
+
+// Номер — звонок, WhatsApp — чат, почта — письмо
+function linkOf(c) {
+  const digits = c.value.replace(/\D/g, '');
+  if (c.value.includes('@') && !c.value.startsWith('@')) return `mailto:${c.value}`;
+  if (c.label === 'WhatsApp') return `https://wa.me/${digits}`;
+  if (c.value.startsWith('@')) return `https://t.me/${c.value.slice(1)}`;
+  return `tel:+${digits}`;
 }

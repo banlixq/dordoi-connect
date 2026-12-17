@@ -1,10 +1,10 @@
 {
   "contacts": [
-    { "label": "Телефон", "value": "+996 555 000 000" },
-    { "label": "WhatsApp", "value": "+996 555 000 000" },
-    { "label": "Telegram", "value": "@dordoimap_help" },
-    { "label": "Почта", "value": "help@dordoimap.kg" }
+    { "label": "Телефон", "value": "+996 509 405 070" },
+    { "label": "Телефон", "value": "+996 703 111 361" },
+    { "label": "WhatsApp", "value": "+996 509 405 070" },
+    { "label": "Почта", "value": "samarajumalieva1@gmail.com" }
   ],
   "hours": "каждый день, 07:00–18:00 (кроме понедельника)",
-  "demo": true
+  "demo": false
 }
